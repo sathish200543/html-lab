@@ -1,0 +1,137 @@
+<html>
+<head>
+<title>230191601048</title>
+</head>
+<body>
+<h2>Job Application Form</h2>
+<form id="jobForm" enctype="multipart/form-data" novalidate>
+  <label for="username">Username</label>
+  <input type="text" id="username" name="username" required />
+  <label>Gender:</label>
+  <label class="inline"><input type="radio" name="gender" value="Male" required /> Male</label>
+  <label class="inline"><input type="radio" name="gender" value="Female" /> Female</label>
+  <label for="Skills">Skills:</label>
+  <select id="Skills" name="Skills" required>
+    <option value="">-- Select Skills --</option>
+    <option value="Java">Java</option>
+    <option value="Python">Python</option>
+    <option value="Cloud Computing">R</option>
+  </select>
+  <label for="dob">Date of Birth:</label>
+  <input type="date" id="dob" name="dob" required />
+  <label for="experience">Age (years):</label>
+  <input type="number" id="experience" name="experience" readonly />
+  <label for="email">Email:</label>
+  <input type="email" id="email" name="email" required />
+   <label for="Education">Education:</label>
+  <input type="number" id="Education" name="Education" readonly />
+ <label for="experience">Experience (years):</label>
+  <input type="number" id="experience" name="experience" readonly />
+ <label>
+  <input type="checkbox" id="agree" name="agree" required />
+  I agree to the terms and conditions
+</label>
+  <label for="resume">Upload Resume:</label>
+  <input type="file" id="resume" name="resume" accept=".pdf,.doc,.docx" required />
+  <button type="submit" style="margin-top:15px;">Apply</button>
+</form>
+<div id="thankYouMessage"></div>
+<script>
+  const form = document.getElementById('jobForm');
+  const username = document.getElementById('username');
+  const dob = document.getElementById('dob');
+  const experience = document.getElementById('experience');
+  const Education = document.getElementById('Education');
+  const email = document.getElementById('email');
+  const thankYouMessage = document.getElementById('thankYouMessage');
+  dob.addEventListener('change', () => {
+    const birthDate = new Date(dob.value);
+    const today = new Date();
+    let age = today.getFullYear() - birthDate.getFullYear();
+    const m = today.getMonth() - birthDate.getMonth();
+    if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
+      age--;
+    }
+    experience.value = age >= 0 ? age : 0;
+  });
+  username.addEventListener('input', () => {
+    username.value = username.value.replace(/[^a-zA-Z]/g, '');
+  });
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    thankYouMessage.textContent = '';
+    if (!username.value) {
+      alert('Please enter a valid username (letters only).');
+      username.focus();
+      return;
+    }
+    if (!form.gender.value) {
+      alert('Please select gender.');
+      return;
+    }
+    if (!dob.value) {
+      alert('Please enter your date of birth.');
+      dob.focus();
+      return;
+    }
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(email.value)) {
+      alert('Please enter a valid email address.');
+      email.focus();
+      return;
+    }
+    if (password.value.length < 6) {
+      alert('Password must be at least 6 characters.');
+      password.focus();
+      return;
+    }
+    if (password.value !== confirmPassword.value) {
+      alert('Passwords do not match.');
+      confirmPassword.focus();
+      return;
+    }
+    if (!form.agree.checked) {
+      alert('You must agree to the terms and conditions.');
+      return;
+    }
+    if (!form.resume.files.length) {
+      alert('Please upload your resume.');
+      return;
+    }
+    thankYouMessage.textContent = `Application Submited, ${username.value}!`;
+    form.reset();
+    experience.value = '';
+  });
+</script>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    max-width: 600px;
+    margin: 20px auto;
+  }
+  label {
+    display: block;
+    margin-top: 10px;
+  }
+  input, select {
+    padding: 5px;
+    margin-top: 5px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .inline {
+    display: inline-block;
+    margin-right: 15px;
+  }
+  #thankYouMessage {
+    margin-top: 20px;
+    font-weight: bold;
+    color: rgb(255, 0, 0);
+  }
+  input[type="checkbox"] {
+  margin-right: 8px;   /* space between checkbox and text */
+  vertical-align: middle;
+}
+</style>
+</body>
+</html>
